@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teste CORS</title>
+</head>
+<body>
+    <h1>Cosumindo API com CORS</h1>
+    <button onclick="carregar()">Buscar Dados</button>
+    <ul id="lista"></ul>
+    <script>
+        try{
+            let resposta = await fetch('https://localhost:5000/produtos');
+            let dados = await resposta.json();
+
+            let lista = document.getElementById('lista');
+            lista.innerHTML = '';
+
+            dados.forEach (p=>{
+                let li = document.createElement('li');
+                li.textContent = `${p.nome} - R$ ${p.preco}`;
+                lista.appendChild(li);
+            });
+        }catch(err){
+            console.error('Erro ao carregar o script:', err)
+        }
+    </script>
+</body>
+</html>
